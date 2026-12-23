@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Deteksi Phishing",
+  "version": "1.1",
+  "description": "Blokir halaman phishing dengan Naive Bayes dan LLM.",
+  "permissions": ["storage", "webNavigation"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "action": {},
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }]
+}
